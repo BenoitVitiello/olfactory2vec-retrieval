@@ -1,0 +1,21 @@
+experiment_name: advanced_transformer_v1
+trainer: transformer
+data_path: data/fra_cleaned.csv
+seed: 42
+embedding_dim: 192
+min_freq: 3
+epochs: 18
+batch_size: 160
+learning_rate: 0.0006
+attention_mode: olfactory_causal
+num_heads: 6
+num_layers: 4
+dropout: 0.15
+contrastive_weight: 0.15
+contrastive_temperature: 0.08
+early_stopping_patience: 6
+early_stopping_min_delta: 0.0001
+visualize: true
+evaluation:
+  top_k: 10
+  sample_perfumes: 1200

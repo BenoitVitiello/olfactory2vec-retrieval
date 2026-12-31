@@ -1,0 +1,10 @@
+# Exact direct dependencies used by the Scientific Reset v2 execution path.
+# Captured from the verified local Python 3.11 environment on 2026-08-25.
+numpy==2.4.4
+pandas==2.3.3
+networkx==3.6.1
+scikit-learn==1.8.0
+scipy==1.17.1
+PyYAML==6.0.3
+torch==2.11.0
+pytest==9.0.3

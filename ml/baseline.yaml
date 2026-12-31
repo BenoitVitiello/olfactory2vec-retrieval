@@ -1,0 +1,26 @@
+experiment_name: baseline_v1
+trainer: hybrid
+data_path: data/fra_cleaned.csv
+seed: 42
+dimension: 128
+min_note_freq: 2
+min_accord_freq: 1
+top_pairs: 8000
+visualize: true
+models:
+  - type: tfidf
+    weight: 0.25
+    min_df: 2
+    accord_weight: 0.7
+    metadata_weight: 0.1
+  - type: ppmi_svd
+    weight: 0.50
+    smoothing: 0.75
+  - type: graph_svd
+    weight: 0.25
+    walk_window: 2
+evaluation:
+  top_k: 10
+  sample_perfumes: 800
+visualization:
+  max_points: 3000

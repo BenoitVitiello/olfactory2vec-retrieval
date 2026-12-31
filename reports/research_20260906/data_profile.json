@@ -1,0 +1,33 @@
+{
+  "catalog_rows": 24280,
+  "catalog_identities": 24057,
+  "catalog_source": "outputs/protocols/scientific_reset_v2/inductive/catalog.csv",
+  "catalog_sha256": "519a334f988e4ce67b1c4e6ce1501ffe8e7bcbf59021752563652c0d9e192987",
+  "coverage": {
+    "top_notes": 24274,
+    "heart_notes": 24273,
+    "base_notes": 24275,
+    "accords": 24063
+  },
+  "partitions": {
+    "inner": {
+      "queries": 666,
+      "identities": 663,
+      "queries_with_one_positive": 206,
+      "positive_count_median": 2.0,
+      "positive_count_maximum": 18,
+      "source": "outputs/research_20260906/baselines/metadata_composite_restored/inner/queries.csv",
+      "source_sha256": "67e53d9e7f02d94a61ccc7847a874b607524084dc113bd40172e9556b2630fb6"
+    },
+    "validation": {
+      "queries": 349,
+      "identities": 347,
+      "queries_with_one_positive": 168,
+      "positive_count_median": 2.0,
+      "positive_count_maximum": 11,
+      "source": "outputs/research_20260906/baselines/metadata_composite_restored/validation/queries.csv",
+      "source_sha256": "73795fddb968d7f80efb7b43515a41987d0c43851b6ae125a73f3fcf40c6f7ed"
+    }
+  },
+  "test_split_read": false
+}

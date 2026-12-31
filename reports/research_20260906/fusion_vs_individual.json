@@ -1,0 +1,10 @@
+{
+  "metric": "weighted_ndcg_at_10",
+  "delta": 0.005670440786498615,
+  "ci_lower": -0.003980737680868278,
+  "ci_upper": 0.016327686390037774,
+  "confidence_level": 0.95,
+  "queries": 349,
+  "bootstrap_iterations": 5000,
+  "seed": 42
+}

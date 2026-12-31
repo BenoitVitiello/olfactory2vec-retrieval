@@ -1,0 +1,27 @@
+{
+  "frozen_sources_unchanged": true,
+  "source_file_count": 144,
+  "test_uses": 1,
+  "confirmed": true,
+  "installed_status": "confirmed_on_heldout_test",
+  "stable_exports_identical": true,
+  "notebook_code_cells_executed": 8,
+  "notebook_sha256": "7bb2481ba5a47f6a7a1160cb6ddb375cf32649d3268951d7e894973cb4489cba",
+  "receipt_sha256": "cefbba485ea80bb034c963ec272bb03d739c9d039b1a2fb320ab178d117e587d",
+  "installed_selection_sha256": "d772bdfc6c1daba37b597f3a144697e903c50ab6ae8100ed0f93196670c8b005",
+  "full_tests_passed": 227,
+  "test_relations_read_in_this_check": false,
+  "final_demo_qa": {
+    "cli_equal_serving": true,
+    "ui_equal_serving": true,
+    "ui_checkpoints": 7,
+    "source_file_count_checked": 181,
+    "all_sources_unchanged": true,
+    "native_lightgbm_loaded": false,
+    "test_split_read": false,
+    "proofs": {
+      "outputs/research_20260906/qa_final/cli_qa.json": "ef81de838a8a3d48a5e0d45c643cc4cdbdc842319ccd5660c4d22c584a94a66d",
+      "outputs/research_20260906/qa_final/streamlit_qa.json": "78f8b16ac4f14062ec25279f30df89fc14ea12130a8739f024808c61eeb92e86"
+    }
+  }
+}

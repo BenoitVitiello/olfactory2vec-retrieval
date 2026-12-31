@@ -1,0 +1,118 @@
+seed: 42
+output_dir: outputs/experiments/model_selection
+
+data:
+  perfume_csv: data/fra_cleaned.csv
+  reminds_me_jsonl: null
+  augment_from_reminds_me: true
+  network_scraping: false
+
+graph:
+  min_total_votes: 3
+  wilson_z: 1.64
+  similarity_formula: wilson
+  confidence_formula: log
+  confidence_tau: 10
+  reciprocal_bonus: 0.25
+  co_mention_bonus: 0.12
+  duplicate_bonus: 0.10
+
+graph_training:
+  downweight_hubs: true
+  hub_downweight_strength: 0.35
+  use_random_walk_positives: true
+  random_walk_top_k: 3
+  random_walk_steps: 3
+  restart_prob: 0.35
+
+split:
+  mode: source
+  train_fraction: 0.8
+  val_fraction: 0.1
+
+features:
+  min_note_freq: 2
+  min_accord_freq: 1
+  max_text_features: 4096
+  include_metadata: true
+
+self_supervised:
+  enabled: true
+  epochs: 2
+  batch_size: 512
+  learning_rate: 0.0008
+  weight_decay: 0.0001
+  hidden_dim: 256
+  block_dim: 64
+  dropout: 0.05
+  view_dropout: 0.15
+  note_weight: 1.0
+  accord_weight: 0.7
+  position_weight: 0.3
+  corruption_weight: 0.5
+  alignment_weight: 0.5
+
+models:
+  dimension: 128
+  walk_window: 3
+  current_embeddings_dir: outputs/embeddings
+  candidates:
+    - weighted_notes
+    - text_tfidf
+    - current_olfactory2vec
+    - graph_svd
+    - metric_ntxent_direct
+    - metric_ntxent_random_walk
+    - metric_multi_similarity
+    - metric_circle
+    - metric_proxy_anchor
+    - metric_sampled_softmax
+  feature_weights:
+    weighted_notes: 1.0
+    accords: 0.7
+    text: 0.45
+    metadata: 0.25
+
+metric_training:
+  epochs: 5
+  batch_size: 512
+  learning_rate: 0.0008
+  weight_decay: 0.0001
+  hidden_dim: 256
+  block_dim: 64
+  dropout: 0.05
+  view_dropout: 0.15
+  margin: 0.2
+  temperature: 0.12
+
+negative_sampling:
+  negatives_per_positive: 1
+  strategies:
+    - random
+    - same_brand
+    - same_gender
+    - note_overlap
+    - accord_overlap
+    - popularity_matched
+    - metadata_similar
+
+evaluation:
+  positive_threshold: 0.5
+  k_values: [5, 10, 20, 50]
+  selection_split: val
+  selection_metric: ndcg_at_10
+  exclude_from_selection:
+    - current_olfactory2vec
+  qualitative_sources: 10
+  qualitative_top_k: 10
+  shortcut_top_k: 10
+  diagnostic_top_k: 10
+  diagnostic_sources: 30
+
+export:
+  output_dir: outputs/experiments/model_selection
+  stable_dir: outputs/embeddings
+  export_all_versions: true
+  publish_stable: false
+  allow_partial_graph_publish: false
+  min_sources_for_stable_publish: 5000

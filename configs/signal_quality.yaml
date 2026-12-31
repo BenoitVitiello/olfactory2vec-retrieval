@@ -1,0 +1,62 @@
+seed: 42
+output_dir: outputs/experiments/signal_quality
+
+data:
+  perfume_csv: data/fra_cleaned.csv
+  reminds_me_jsonl: null
+  augment_from_reminds_me: true
+  auxiliary_perfumes_csv: data/fra_perfumes.csv
+
+features:
+  min_note_freq: 2
+  min_accord_freq: 1
+  max_text_features: 4096
+
+graph:
+  min_total_votes: 3
+  wilson_z: 1.64
+  similarity_formula: wilson
+  confidence_formula: log
+  confidence_tau: 10
+  note_top_k: 4
+  accord_top_k: 4
+  min_note_similarity: 0.34
+  min_accord_similarity: 0.40
+  indirect_top_k: 6
+
+split:
+  mode: source
+  train_fraction: 0.8
+  val_fraction: 0.1
+
+evaluation:
+  positive_threshold: 0.5
+  k_values: [5, 10, 20]
+  max_pair_diagnostics: 6000
+
+models:
+  dimension: 128
+  walk_window: 3
+  feature_weights:
+    weighted_notes: 1.0
+    accords: 0.8
+    text: 0.45
+    metadata: 0.15
+
+clustering:
+  max_nodes: 3000
+  spectral_clusters: 24
+  louvain_resolution: 1.0
+  umap_neighbors: 25
+  umap_min_dist: 0.10
+
+note_relationships:
+  embedding_dim: 64
+  min_note_frequency: 2
+  substitute_top_k: 6
+  negative_pair_top_notes: 350
+
+human_eval:
+  source_count: 100
+  neighbors_per_source: 10
+  permanent_dir: benchmarks

@@ -1,0 +1,106 @@
+protocol_version: scientific_reset_v2
+namespace: scientific_reset_v2
+seed: 42
+
+inputs:
+  metadata: outputs/embeddings/perfume_metadata.csv
+  relations:
+    - outputs/splits/reminds_me_train.csv
+    - outputs/splits/reminds_me_val.csv
+    - outputs/splits/reminds_me_test.csv
+
+outputs:
+  protocol_root: outputs/protocols/scientific_reset_v2
+  experiment_root: outputs/experiments/scientific_reset_v2
+  stable_export: outputs/embeddings
+
+labels:
+  positive_min_wilson: 0.50
+  negative_max_wilson: 0.25
+  negative_when_votes_no_exceeds_votes_for: true
+  require_at_least_one_negative_vote: true
+
+splits:
+  train_buckets: [0, 79]
+  validation_buckets: [80, 89]
+  test_buckets: [90, 99]
+
+evaluation:
+  primary_protocol: inductive
+  selection_split: validation
+  primary_metric: weighted_ndcg_at_10
+  fallback_metric: ndcg_at_10
+  hit_k: [1, 5, 10]
+  recall_k: [5, 10, 50]
+  ndcg_k: [10]
+  bootstrap_iterations: 2000
+  bootstrap_seed: 42
+  tie_breaker: perfume_id_ascending
+  candidate_policies:
+    inductive:
+      catalog: complete_metadata_export
+      exclude_self: true
+      filter_train_positives: false
+    transductive_catalog:
+      catalog: complete_metadata_export
+      exclude_self: true
+      filter_train_positives: true
+
+reference_systems:
+  tfidf_notes:
+    eligible_for_selection: true
+  metadata_composite:
+    eligible_for_selection: true
+    shortcut_sensitive: true
+  legacy_contaminated_control:
+    eligible_for_selection: false
+    diagnostic_only: true
+    leakage_status: contaminated_legacy
+  graph_free_note_accord:
+    eligible_for_selection: true
+  graph_aware_note_accord_masked:
+    eligible_for_selection: true
+
+models:
+  shared:
+    latent_dim: 256
+    hidden_dim: 256
+    note_embedding_dim: 64
+    batch_size: 512
+    epochs: 12
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    dropout: 0.05
+    temperature: 0.12
+    lambda_view: 0.20
+    lambda_graph: 1.00
+    max_notes_per_layer: 12
+    min_note_freq: 1
+    min_accord_freq: 1
+    early_stopping_patience: 3
+    device: cpu
+  graph_free_note_accord:
+    active_views: [note, accord]
+  graph_aware_note_accord_masked:
+    active_views: [note, accord, graph]
+    graph_dim: 64
+    missing_graph_behavior: zero_with_availability_mask
+
+promotion:
+  primary_metric: weighted_ndcg_at_10
+  confidence_level: 0.95
+  require_delta_lower_bound_gt: 0.0
+  non_regression_metrics: [hit_at_10, mrr]
+  dry_run_default: true
+  stable_export_files:
+    - perfume_embeddings.npy
+    - perfume_metadata.csv
+    - note_embeddings.npy
+    - note_metadata.csv
+
+limitations:
+  - no_formula_level_data
+  - no_molecular_data
+  - no_concentration_data
+  - no_drydown_time_series
+  - no_sensory_panel_ground_truth

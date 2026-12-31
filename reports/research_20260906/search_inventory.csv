@@ -1,0 +1,16 @@
+family,configurations,source,selection
+Contenu lexical,117,outputs/research_20260906/content/inner_leaderboard.csv,inner weighted NDCG@10
+Cooccurrences PPMI,12,outputs/research_20260906/content/ppmi/inner_leaderboard.csv,inner weighted NDCG@10
+Poids de composites,273,outputs/research_20260906/transparent/inner_leaderboard.csv,inner weighted NDCG@10
+Normalisation du composite,137,outputs/research_20260906/transparent/normalized/inner_leaderboard.csv,inner weighted NDCG@10
+Diffusion du graphe,108,outputs/research_20260906/diffusion/inner_leaderboard.csv,inner weighted NDCG@10
+Pondération apprise des notes,18,outputs/research_20260906/sparse_note_weights/inner_leaderboard.csv,inner weighted NDCG@10
+Transfert ridge,72,outputs/research_20260906/association/inner_search.csv,inner weighted NDCG@10
+Classement supervisé,30,outputs/research_20260906/ranker/inner_search.csv,inner weighted NDCG@10
+Degrés de graphe,4,outputs/research_20260906/ranker/graph_extension/inner_search.csv,inner weighted NDCG@10
+Monotonie et candidats difficiles,4,outputs/research_20260906/ranker/hard_extension/inner_search.csv,inner weighted NDCG@10
+Encodeurs contrastifs,10,outputs/research_20260906/neural/inner/*/metrics.json,inner weighted NDCG@10
+DeepSets et Transformer,8,outputs/research_20260906/token/inner/*/metrics.json,inner weighted NDCG@10
+LambdaRank gradué,4,outputs/research_20260906/graded_ranker/inner/*/metrics.json,inner weighted NDCG@10
+Gains gradués et monotonie,2,outputs/research_20260906/graded_ranker/monotone_extension/inner/*/metrics.json,inner weighted NDCG@10
+Fusion de scores et de rangs,2111,outputs/research_20260906/ensemble/search_counts.json,inner weighted NDCG@10

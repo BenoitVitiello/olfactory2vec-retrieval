@@ -1,0 +1,3 @@
+# Full local environment. For a lighter install, choose extras in pyproject.toml.
+# requirements-v2.lock records the direct dependencies of the historical v2 run.
+-e .[research,demo,notebook,assets,dev]

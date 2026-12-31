@@ -1,0 +1,30 @@
+experiment_name: hybrid_full_v1
+trainer: hybrid
+data_path: data/fra_cleaned.csv
+seed: 42
+dimension: 192
+min_note_freq: 2
+min_accord_freq: 1
+top_pairs: 15000
+visualize: true
+publish_best: false
+models:
+  - type: tfidf
+    weight: 0.15
+    min_df: 2
+    accord_weight: 0.7
+    metadata_weight: 0.12
+  - type: ppmi_svd
+    weight: 0.45
+    smoothing: 0.75
+  - type: graph_svd
+    weight: 0.40
+    walk_window: 3
+    accord_weight: 0.85
+    brand_weight: 0.30
+    gender_weight: 0.15
+evaluation:
+  top_k: 10
+  sample_perfumes: 1500
+visualization:
+  max_points: 5000

@@ -1,0 +1,37 @@
+{
+  "schema_version": "olfactory2vec_stable_export_baseline_v1",
+  "captured_at_utc": "2026-08-25T06:05:41Z",
+  "status": "legacy_control",
+  "export_directory": "outputs/embeddings",
+  "counts": {
+    "perfumes": 24280,
+    "notes": 1679,
+    "embedding_dim": 256
+  },
+  "files": {
+    "perfume_embeddings.npy": {
+      "bytes": 24862848,
+      "sha256": "9adfb485e2353f0f7864b4199f4ae1e6ce6802e9e11c7785e9c59372b3a735ea"
+    },
+    "perfume_metadata.csv": {
+      "bytes": 7349990,
+      "sha256": "e8a5252138b253ad20b61f20295b71f50a4b4b0efa919a7b000cbcda8e6adcff"
+    },
+    "note_embeddings.npy": {
+      "bytes": 1719424,
+      "sha256": "aa4a2da608f4ba013053279775ff435db3627ed1bf0d0153093d5736eead985f"
+    },
+    "note_metadata.csv": {
+      "bytes": 94622,
+      "sha256": "4489f7a4ec287e54856cf7e9a27bc87afd408f1634ad75b1e239051adc2c712e"
+    }
+  },
+  "limitations": [
+    "No formula-level data.",
+    "No molecular data.",
+    "No concentration data.",
+    "No drydown time-series data.",
+    "No sensory-panel ground truth.",
+    "Community-similarity supervision can be noisy and popularity-biased."
+  ]
+}

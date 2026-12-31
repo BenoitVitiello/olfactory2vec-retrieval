@@ -1,0 +1,262 @@
+{
+  "baseline_validation": "outputs/research_20260906/baselines/metadata_composite_restored/validation",
+  "selection": "family hyperparameters chosen on inner, family comparison on official validation",
+  "models": [
+    {
+      "name": "metadata_composite_restored",
+      "label": "Référence corrigée",
+      "family": "reference",
+      "regime": "métadonnées",
+      "inner": "outputs/research_20260906/baselines/metadata_composite_restored/inner",
+      "validation": "outputs/research_20260906/baselines/metadata_composite_restored/validation"
+    },
+    {
+      "name": "layer_weighted_note_jaccard_restored",
+      "label": "Jaccard par étage",
+      "family": "reference",
+      "regime": "notes",
+      "inner": "outputs/research_20260906/baselines/layer_weighted_note_jaccard_restored/inner",
+      "validation": "outputs/research_20260906/baselines/layer_weighted_note_jaccard_restored/validation"
+    },
+    {
+      "name": "tfidf_layered_notes_restored",
+      "label": "TF-IDF historique",
+      "family": "reference",
+      "regime": "notes",
+      "inner": "outputs/research_20260906/baselines/tfidf_layered_notes_restored/inner",
+      "validation": "outputs/research_20260906/baselines/tfidf_layered_notes_restored/validation"
+    },
+    {
+      "name": "content_bm25_46893faa02",
+      "label": "BM25 atomique",
+      "family": "content",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/content/inner/content_bm25_46893faa02",
+      "validation": "outputs/research_20260906/content/finalists/content_bm25_46893faa02/validation"
+    },
+    {
+      "name": "content_cosine_a974cc5955",
+      "label": "Cosinus atomique",
+      "family": "content",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/content/inner/content_cosine_a974cc5955",
+      "validation": "outputs/research_20260906/content/finalists/content_cosine_a974cc5955/validation"
+    },
+    {
+      "name": "content_svd_755f98ba04",
+      "label": "SVD du contenu",
+      "family": "content",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/content/inner/content_svd_755f98ba04",
+      "validation": "outputs/research_20260906/content/finalists/content_svd_755f98ba04/validation"
+    },
+    {
+      "name": "content_tversky_8b7edad961",
+      "label": "Tversky pondéré",
+      "family": "content",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/content/inner/content_tversky_8b7edad961",
+      "validation": "outputs/research_20260906/content/finalists/content_tversky_8b7edad961/validation"
+    },
+    {
+      "name": "content_ppmi_07d2215127",
+      "label": "Cooccurrences PPMI",
+      "family": "ppmi",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/content/ppmi/inner/content_ppmi_07d2215127",
+      "validation": "outputs/research_20260906/content/ppmi/finalists/content_ppmi_07d2215127/validation"
+    },
+    {
+      "name": "transparent_content_2c071ae2c4",
+      "label": "Composite de contenu",
+      "family": "transparent",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/transparent/inner/transparent_content_2c071ae2c4",
+      "validation": "outputs/research_20260906/transparent/finalists/transparent_content_2c071ae2c4/validation"
+    },
+    {
+      "name": "transparent_metadata_f0474e9a73",
+      "label": "Composite ajusté",
+      "family": "transparent",
+      "regime": "métadonnées",
+      "inner": "outputs/research_20260906/transparent/inner/transparent_metadata_f0474e9a73",
+      "validation": "outputs/research_20260906/transparent/finalists/transparent_metadata_f0474e9a73/validation"
+    },
+    {
+      "name": "transparent_metadata_889e5f0372",
+      "label": "Composite normalisé",
+      "family": "transparent",
+      "regime": "métadonnées",
+      "inner": "outputs/research_20260906/transparent/normalized/inner/transparent_metadata_889e5f0372",
+      "validation": "outputs/research_20260906/transparent/normalized/finalists/transparent_metadata_889e5f0372/validation"
+    },
+    {
+      "name": "diffusion_content_c60512f3ce",
+      "label": "Diffusion + contenu",
+      "family": "diffusion",
+      "regime": "notes, accords et graphe",
+      "inner": "outputs/research_20260906/diffusion/inner/diffusion_content_c60512f3ce",
+      "validation": "outputs/research_20260906/diffusion/finalists/diffusion_content_c60512f3ce/validation"
+    },
+    {
+      "name": "diffusion_metadata_8bb4d80857",
+      "label": "Diffusion + métadonnées",
+      "family": "diffusion",
+      "regime": "métadonnées et graphe",
+      "inner": "outputs/research_20260906/diffusion/inner/diffusion_metadata_8bb4d80857",
+      "validation": "outputs/research_20260906/diffusion/finalists/diffusion_metadata_8bb4d80857/validation"
+    },
+    {
+      "name": "association_finalist",
+      "label": "Transfert ridge",
+      "family": "association",
+      "regime": "notes, accords et graphe",
+      "inner": "outputs/research_20260906/association/finalist/inner",
+      "validation": "outputs/research_20260906/association/finalist/validation"
+    },
+    {
+      "name": "neural_linear",
+      "label": "Encodeur linéaire (3 graines)",
+      "family": "neural",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/neural/seed_ensemble/inner/linear",
+      "validation": "outputs/research_20260906/neural/seed_ensemble/validation/linear"
+    },
+    {
+      "name": "neural_mlp",
+      "label": "MLP résiduel (3 graines)",
+      "family": "neural",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/neural/seed_ensemble/inner/mlp",
+      "validation": "outputs/research_20260906/neural/seed_ensemble/validation/mlp"
+    },
+    {
+      "name": "pair_notes_lambdarank_08",
+      "label": "LambdaRank — notes",
+      "family": "ranker",
+      "regime": "notes",
+      "inner": "outputs/research_20260906/ranker/inner/pair_notes_lambdarank_08",
+      "validation": "outputs/research_20260906/ranker/validation/pair_notes_lambdarank_08"
+    },
+    {
+      "name": "pair_metadata_lambdarank_08",
+      "label": "LambdaRank — métadonnées",
+      "family": "ranker",
+      "regime": "métadonnées",
+      "inner": "outputs/research_20260906/ranker/inner/pair_metadata_lambdarank_08",
+      "validation": "outputs/research_20260906/ranker/validation/pair_metadata_lambdarank_08"
+    },
+    {
+      "name": "sparse_notes_content_6f5b13831c",
+      "label": "Poids appris par note",
+      "family": "sparse",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/sparse_note_weights/inner/sparse_notes_content_6f5b13831c",
+      "validation": "outputs/research_20260906/sparse_note_weights/finalists/sparse_notes_content_6f5b13831c/validation"
+    },
+    {
+      "name": "sparse_notes_metadata_1e9c2b8f5a",
+      "label": "Poids appris + métadonnées",
+      "family": "sparse",
+      "regime": "métadonnées",
+      "inner": "outputs/research_20260906/sparse_note_weights/inner/sparse_notes_metadata_1e9c2b8f5a",
+      "validation": "outputs/research_20260906/sparse_note_weights/finalists/sparse_notes_metadata_1e9c2b8f5a/validation"
+    },
+    {
+      "name": "deepsets_e8_m25",
+      "label": "DeepSets de notes",
+      "family": "token",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/token/inner/deepsets_e8_m25",
+      "validation": "outputs/research_20260906/token/validation/deepsets_e8_m25"
+    },
+    {
+      "name": "transformer_e8_m25",
+      "label": "Transformer de notes",
+      "family": "token",
+      "regime": "notes et accords",
+      "inner": "outputs/research_20260906/token/inner/transformer_e8_m25",
+      "validation": "outputs/research_20260906/token/validation/transformer_e8_m25"
+    },
+    {
+      "name": "pair_metadata_graph_lambdarank_15",
+      "label": "LambdaRank + degrés du graphe",
+      "family": "ranker_graph_extension",
+      "regime": "métadonnées et graphe",
+      "inner": "outputs/research_20260906/ranker/graph_extension/inner/pair_metadata_graph_lambdarank_15",
+      "validation": "outputs/research_20260906/ranker/graph_extension/validation/pair_metadata_graph_lambdarank_15"
+    },
+    {
+      "name": "pair_name_lambdarank_08",
+      "label": "LambdaRank avec noms",
+      "family": "ranker",
+      "regime": "notes, métadonnées et noms",
+      "inner": "outputs/research_20260906/ranker/inner/pair_name_lambdarank_08",
+      "validation": "outputs/research_20260906/ranker/validation/pair_name_lambdarank_08",
+      "uses_names": true
+    },
+    {
+      "name": "pair_metadata_monotone_lambdarank",
+      "label": "LambdaRank monotone",
+      "family": "ranker_hard",
+      "regime": "notes et métadonnées",
+      "inner": "outputs/research_20260906/ranker/hard_extension/inner/pair_metadata_monotone_lambdarank",
+      "validation": "outputs/research_20260906/ranker/hard_extension/validation/pair_metadata_monotone_lambdarank",
+      "uses_names": false
+    },
+    {
+      "name": "graded_metadata_15",
+      "label": "LambdaRank gradué",
+      "family": "graded_ranker",
+      "regime": "notes et métadonnées",
+      "inner": "outputs/research_20260906/graded_ranker/inner/graded_metadata_15",
+      "validation": "outputs/research_20260906/graded_ranker/validation/graded_metadata_15",
+      "uses_names": false
+    },
+    {
+      "name": "graded_name_15",
+      "label": "LambdaRank gradué avec noms",
+      "family": "graded_ranker",
+      "regime": "notes, métadonnées et noms",
+      "inner": "outputs/research_20260906/graded_ranker/inner/graded_name_15",
+      "validation": "outputs/research_20260906/graded_ranker/validation/graded_name_15",
+      "uses_names": true
+    },
+    {
+      "name": "graded_metadata_monotone_15",
+      "label": "LambdaRank gradué monotone",
+      "family": "graded_monotone",
+      "regime": "notes et métadonnées",
+      "inner": "outputs/research_20260906/graded_ranker/monotone_extension/inner/graded_metadata_monotone_15",
+      "validation": "outputs/research_20260906/graded_ranker/monotone_extension/validation/graded_metadata_monotone_15",
+      "uses_names": false
+    },
+    {
+      "name": "graded_name_monotone_15",
+      "label": "LambdaRank gradué monotone avec noms",
+      "family": "graded_monotone",
+      "regime": "notes, métadonnées et noms",
+      "inner": "outputs/research_20260906/graded_ranker/monotone_extension/inner/graded_name_monotone_15",
+      "validation": "outputs/research_20260906/graded_ranker/monotone_extension/validation/graded_name_monotone_15",
+      "uses_names": true
+    },
+    {
+      "name": "ensemble_3542",
+      "label": "Fusion sans noms",
+      "family": "ensemble",
+      "regime": "notes, métadonnées et graphe",
+      "inner": "outputs/research_20260906/ensemble/finalists/ensemble_3542/inner",
+      "validation": "outputs/research_20260906/ensemble/finalists/ensemble_3542/validation",
+      "uses_names": false
+    },
+    {
+      "name": "ensemble_2779",
+      "label": "Fusion avec noms",
+      "family": "ensemble",
+      "regime": "notes, métadonnées, graphe et noms",
+      "inner": "outputs/research_20260906/ensemble/finalists/ensemble_2779/inner",
+      "validation": "outputs/research_20260906/ensemble/finalists/ensemble_2779/validation",
+      "uses_names": true
+    }
+  ]
+}

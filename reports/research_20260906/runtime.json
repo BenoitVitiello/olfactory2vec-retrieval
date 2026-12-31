@@ -1,0 +1,29 @@
+{
+  "python": "3.11.9",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "torch": "2.11.0",
+    "lightgbm": "4.6.0",
+    "threadpoolctl": "3.6.0",
+    "matplotlib": "3.10.8",
+    "streamlit": "1.58.0",
+    "pytest": "9.0.3",
+    "nbformat": "5.10.4",
+    "IPython": "9.7.0"
+  },
+  "training_threads_per_job": 2,
+  "search_seed": 20260906,
+  "default_training_seed": 42,
+  "neural_replication_seeds": [
+    42,
+    7,
+    2026
+  ],
+  "new_external_data": false,
+  "pretrained_external_weights": false
+}

@@ -1,0 +1,72 @@
+name: contextual_perception_v3_hardneg
+description: >
+  Publication-candidate contextual note-pyramid training recipe using local
+  community-similarity supervision, mined hard negatives, popularity debiasing,
+  alignment regularization, and validation retrieval checkpointing.
+
+data:
+  perfume_csv: data/fra_cleaned.csv
+  reminds_me_jsonl: data/fragrantica/fragrantica_flaresolverr.jsonl
+  hard_negatives_csv: outputs/splits/hard_negatives.csv
+  augment_from_pairs: true
+  train_scraped_only: true
+  max_scraped_perfumes: 5000
+  network_scraping: false
+
+model:
+  command: train-contextual-transformer
+  init_checkpoint: outputs/experiments/olfactory_lm_electra/embeddings/model.pt
+  embedding_dim: 128
+  num_heads: 4
+  num_layers: 2
+  attention_mode: olfactory_causal
+
+optimization:
+  epochs: 40
+  batch_size: 128
+  learning_rate: 0.0004
+  early_stopping_patience: 5
+  checkpoint_metric: val_weighted_ndcg_at_10
+  validation_ranking_max_edges: 2000
+
+supervision:
+  min_total_votes: 3
+  similarity_formula: wilson
+  confidence_formula: log
+  confidence_tau: 10
+  positive_threshold: 0.5
+  distance_weight: 1.0
+  ranking_weight: 0.8
+  user_negative_weight: 0.7
+  negative_threshold: 0.25
+  negative_min_votes_no: 3
+  negative_margin: 0.05
+  hard_negative_weight: 0.6
+  hard_negative_margin: 0.12
+  hard_negative_temperature: 0.12
+  hard_negative_samples: 4
+  explicit_negative_multiplier: 2.0
+  popularity_debiasing: true
+  alignment_weight: 0.05
+
+note_objectives:
+  note_cooccurrence_weight: 0.0
+  note_substitution_weight: 0.25
+  contextual_transport_weight: 0.30
+  transport_epsilon: 0.08
+  transport_iterations: 12
+  transport_layer_mismatch_penalty: 0.15
+  transport_companion_penalty: 0.25
+  context_negative_weight: 0.3
+  replaced_note_weight: 0.3
+  replacement_context_probability: 0.8
+  substitution_cooccurrence_max_rate: 0.08
+
+export_contract:
+  directory: outputs/experiments/contextual_perception_v3_hardneg/embeddings
+  required_files:
+    - perfume_embeddings.npy
+    - perfume_metadata.csv
+    - note_embeddings.npy
+    - note_metadata.csv
+  optional_manifest: export_manifest.json

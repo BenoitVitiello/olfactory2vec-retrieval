@@ -1,0 +1,18 @@
+experiment_name: contrastive_v1
+trainer: contrastive
+data_path: data/fra_cleaned.csv
+seed: 42
+embedding_dim: 128
+min_freq: 3
+epochs: 12
+batch_size: 256
+learning_rate: 0.001
+dropout: 0.15
+contrastive_weight: 0.25
+contrastive_temperature: 0.08
+early_stopping_patience: 4
+early_stopping_min_delta: 0.0001
+visualize: true
+evaluation:
+  top_k: 10
+  sample_perfumes: 800

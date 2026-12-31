@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olfactory2vec"
+version = "0.1.0"
+description = "An academic study of fragrance similarity retrieval from note pyramids"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "threadpoolctl",
+    "PyYAML",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+research = ["torch", "networkx", "matplotlib", "lightgbm"]
+demo = ["streamlit>=1.58"]
+notebook = ["jupyterlab", "nbformat", "nbclient", "nbconvert", "ipykernel", "matplotlib"]
+assets = ["beautifulsoup4", "httpx", "Pillow", "umap-learn"]
+dev = ["pytest"]
+
+[project.scripts]
+olfactory2vec = "olfactory2vec.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["olfactory2vec*", "models*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

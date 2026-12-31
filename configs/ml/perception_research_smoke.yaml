@@ -1,0 +1,88 @@
+seed: 7
+output_dir: outputs/experiments/perception_research_smoke
+
+data:
+  perfume_csv: data/fra_cleaned.csv
+  reminds_me_jsonl: data/fragrantica/fragrantica_partial.jsonl
+  augment_from_reminds_me: true
+
+graph:
+  min_total_votes: 3
+  wilson_z: 1.64
+  similarity_formula: wilson
+  confidence_formula: log
+  confidence_tau: 10
+  max_warnings: 0
+  reciprocal_bonus: 0.20
+  co_mention_bonus: 0.10
+  duplicate_bonus: 0.15
+
+split:
+  mode: source
+  train_fraction: 0.8
+  val_fraction: 0.1
+
+features:
+  min_note_freq: 2
+  min_accord_freq: 1
+  max_text_features: 512
+  include_metadata: true
+
+models:
+  dimension: 32
+  walk_window: 2
+  candidates:
+    - weighted_notes
+    - current_olfactory2vec
+    - graph_svd
+    - hybrid_feature_svd
+    - contrastive_hybrid
+    - metric_contrastive
+    - metric_ranking
+
+training:
+  epochs: 2
+  batch_size: 256
+  learning_rate: 0.001
+  hidden_dim: 96
+  dropout: 0.05
+  positive_threshold: 0.5
+  temperature: 0.12
+  alignment_weight: 0.01
+
+metric_training:
+  epochs: 1
+  batch_size: 256
+  learning_rate: 0.001
+  hidden_dim: 96
+  block_dim: 24
+  dropout: 0.05
+  margin: 0.2
+  temperature: 0.12
+
+negative_sampling:
+  negatives_per_positive: 1
+  strategies:
+    - random
+    - same_brand
+    - note_overlap
+    - popularity_matched
+    - metadata_similar
+
+evaluation:
+  positive_threshold: 0.5
+  k_values: [5, 10, 20, 50]
+  selection_split: val
+  selection_metric: ndcg_at_10
+  exclude_from_selection:
+    - current_olfactory2vec
+  qualitative_sources: 4
+  qualitative_top_k: 5
+  shortcut_top_k: 10
+
+export:
+  output_dir: outputs/experiments/perception_research_smoke
+  stable_dir: outputs/embeddings
+  export_all_versions: true
+  publish_stable: false
+  allow_partial_graph_publish: false

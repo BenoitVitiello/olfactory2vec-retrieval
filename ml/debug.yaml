@@ -1,0 +1,23 @@
+experiment_name: debug_smoke
+trainer: hybrid
+data_path: data/fra_cleaned.csv
+seed: 42
+max_rows: 600
+dimension: 32
+min_note_freq: 1
+min_accord_freq: 1
+top_pairs: 1000
+visualize: false
+models:
+  - type: tfidf
+    weight: 0.25
+    min_df: 1
+  - type: ppmi_svd
+    weight: 0.45
+    smoothing: 0.75
+  - type: graph_svd
+    weight: 0.30
+    walk_window: 2
+evaluation:
+  top_k: 10
+  sample_perfumes: 120

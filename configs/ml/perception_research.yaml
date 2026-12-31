@@ -1,0 +1,105 @@
+seed: 42
+output_dir: outputs/experiments/perception_research
+
+data:
+  perfume_csv: data/fra_cleaned.csv
+  reminds_me_jsonl: null
+  augment_from_reminds_me: true
+  network_scraping: false
+
+graph:
+  min_total_votes: 3
+  wilson_z: 1.64
+  similarity_formula: wilson
+  confidence_formula: log
+  confidence_tau: 10
+  max_warnings: 25
+  reciprocal_bonus: 0.20
+  co_mention_bonus: 0.10
+  duplicate_bonus: 0.15
+
+split:
+  mode: source
+  train_fraction: 0.8
+  val_fraction: 0.1
+
+features:
+  min_note_freq: 2
+  min_accord_freq: 1
+  max_text_features: 4096
+  include_metadata: true
+
+models:
+  dimension: 128
+  walk_window: 3
+  candidates:
+    - note_bag
+    - weighted_notes
+    - accords
+    - text_tfidf
+    - current_olfactory2vec
+    - graph_svd
+    - hybrid_feature_svd
+    - contrastive_hybrid
+    - metric_contrastive
+    - metric_triplet
+    - metric_ntxent
+    - metric_ranking
+    - metric_bpr
+  feature_weights:
+    weighted_notes: 1.0
+    accords: 0.7
+    text: 0.45
+    metadata: 0.25
+
+training:
+  epochs: 12
+  batch_size: 512
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  hidden_dim: 256
+  dropout: 0.05
+  positive_threshold: 0.5
+  temperature: 0.12
+  alignment_weight: 0.02
+
+metric_training:
+  epochs: 8
+  batch_size: 512
+  learning_rate: 0.0008
+  weight_decay: 0.0001
+  hidden_dim: 256
+  block_dim: 64
+  dropout: 0.05
+  margin: 0.2
+  temperature: 0.12
+
+negative_sampling:
+  negatives_per_positive: 1
+  strategies:
+    - random
+    - same_brand
+    - same_gender
+    - note_overlap
+    - accord_overlap
+    - popularity_matched
+    - metadata_similar
+
+evaluation:
+  positive_threshold: 0.5
+  k_values: [5, 10, 20, 50]
+  selection_split: val
+  selection_metric: ndcg_at_10
+  exclude_from_selection:
+    - current_olfactory2vec
+  qualitative_sources: 8
+  qualitative_top_k: 8
+  shortcut_top_k: 10
+
+export:
+  output_dir: outputs/experiments/perception_research
+  stable_dir: outputs/embeddings
+  export_all_versions: true
+  publish_stable: false
+  allow_partial_graph_publish: false
+  min_sources_for_stable_publish: 5000
